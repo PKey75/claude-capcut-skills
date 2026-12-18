@@ -20,7 +20,7 @@ The user sees the timeline jump from before to after in about a second.
 - The user named ONE project. It holds one raw talking-head clip on the main track, not edited yet. English speech.
   A 30 fps project (the cut maths is on a 30 fps grid).
 - It is a duplicate or a test project. Ask once: "Is this a copy? I will change the timeline." The tool also saves a
-  backup of the project folder before every write (`tool/data/capcut-backups/`).
+  backup of the project folder before every write (`~/.capcut-skills/data/capcut-backups/`).
 - CapCut desktop is open ON that project, in front, with English menus, on a Retina screen.
 - For the few seconds of the cut the user keeps hands off the mouse and keyboard: the tool does one real mouse click.
 - Only touch the project the user names. Never run `cut` when another app is in front or the user is typing.
@@ -38,7 +38,7 @@ Never change a system setting yourself. Say exactly what to switch on and where.
      `osascript -e 'tell application "System Events" to tell process "CapCut" to exists menu item "Back to home page" of menu 1 of menu bar item "CapCut" of menu bar 1'`
      `false` means CapCut is not in English or this CapCut version names the menu differently. STOP: do not run `cut`.
      Tell the user the reload cannot work on this CapCut as it is.
-   - Screen Recording: `screencapture -x /tmp/rc_pf.png && ./ocr /tmp/rc_pf.png | head -c 300`
+   - Screen Recording: `screencapture -x /tmp/rc_pf.png && ~/.capcut-skills/bin/ocr /tmp/rc_pf.png | head -c 300`
      It must print words that are inside the CapCut window. Nothing, or only the menu bar: Screen Recording > add the app.
    - Retina: `system_profiler SPDisplaysDataType | grep -iE "resolution|looks like|retina"`. The screen CapCut is on
      must be Retina (2x: "Retina", or "UI Looks like" is half of "Resolution"). On a 1x monitor the tool would click
@@ -71,8 +71,8 @@ Report in one line: "All set: I can control CapCut and see the screen" or exactl
    The very first cut on a Mac shows CapCut's home screen for a moment (it learns where the project tile is).
 4. **J-cuts:** the same command with `--jcuts` (the timeline blinks once more). Or do 3 + 4 together with `--jcuts`
    if the user asked for both.
-5. Tell the user where the backup is (`tool/data/capcut-backups/<folder>__<date-time>`, newest = before the last write).
-   The analysis is in `tool/data/reel-cache/<clip>/` (phrases.json, keeps.json, pieces.txt, caption_plan.json).
+5. Tell the user where the backup is (`~/.capcut-skills/data/capcut-backups/<folder>__<date-time>`, newest = before the last write).
+   The analysis is in `~/.capcut-skills/data/reel-cache/<clip>/` (phrases.json, keeps.json, pieces.txt, caption_plan.json).
 
 ## When the user fixes a cut by hand
 Read the saved project (`draft_info.json`; CapCut saves it when the user goes to the home screen), measure exactly

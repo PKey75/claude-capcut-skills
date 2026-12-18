@@ -16,7 +16,7 @@ Claude Code skills that find your CapCut project, cut your raw talking-head clip
    /plugin install capcut-skills@capcut-skills
    ```
 
-3. Restart Claude Code, then say: `set up my CapCut skills`. Claude checks your Mac and asks before it installs anything (about 4 GB, once).
+3. Restart Claude Code, then say: `set up my CapCut skills`. Claude checks your Mac and asks before it installs anything (about 4.5 GB in total, once).
 
 ## Requirements
 

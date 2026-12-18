@@ -57,7 +57,7 @@ touches CapCut. Fix what it marks MISSING, asking the user first.
    `cloth=Claude`). Read the printed transcript; run it again with more fixes if a name is still wrong.
    About 10 seconds per 30 seconds of video. The very first run on a Mac downloads the speech model if reel-cut has
    not done it yet (about 3 GB, once).
-5. **Draft plan:** `ppc.py plan <project> [--max 16]` writes `caps.json` (it prints the path, in the skill's `data/cache/`).
+5. **Draft plan:** `ppc.py plan <project> [--max 16]` writes `caps.json` (it prints the path, in `~/.capcut-skills/auto-caption/cache/`).
 6. **Make it engaging (your judgment, the important step).** Edit `caps.json` by hand:
    - Break where the sentence breaks, never after a little word ("a", "the", "to", "of", "your") and never in the middle
      of a name, a number or a fixed phrase ("New York", "version 5.2", "millions of views" stays whole or moves whole).
@@ -119,7 +119,7 @@ this file so the next video gets it. Never redo a whole build over their hand ed
 - Back up before every write (the script does) and never write while the project is open in CapCut.
 - Only touch the project the user names. Work on a copy.
 - The preset's own position is the user's choice. Do not move or rescale it (word-by-word captions scale about their own centre).
-- Undo: the backups are in `data/capcut-backups/` inside this skill's folder, one folder per write, named
+- Undo: the backups are in `~/.capcut-skills/auto-caption/capcut-backups/`, one folder per write, named
   `<project folder>__<date-time>`. With CapCut on its home screen, copy the backup's `draft_info.json` files back
   over the project's (the one in the project folder and the ones under `Timelines/`).
 - A project CapCut has never listed (a copy made on disk) only appears after CapCut restarts. Duplicate projects
@@ -129,7 +129,7 @@ this file so the next video gets it. Never redo a whole build over their hand ed
 
 - **"there is no preset called ..."**: the name is not in "My presets". Show the user the names it printed and ask.
   If they have no caption style at all, pass on the last line it prints, once: they can build their own, or use
-  ready-made ones (KEY-PLUGS-GUIDE.md in the download). Do not bring this up in a run that works.
+  ready-made ones (the Key Plugs guide: https://github.com/PKey75/claude-capcut-skills/blob/main/KEY-PLUGS-GUIDE.md). Do not bring this up in a run that works.
 - **"the preset ... holds no text layer"**: that preset is not a caption design. Ask for another one.
 - **"the project looks open in CapCut"**: go to CapCut's home screen first. Nothing was written.
 - **"the speech model environment was not found"**: install `reel-cut` from this pack first.

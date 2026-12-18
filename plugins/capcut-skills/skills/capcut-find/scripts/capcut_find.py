@@ -112,8 +112,14 @@ def main():
     if not hit:
         print(f"No project matches '{q}'. Newest projects:"); show(P, 10); sys.exit(1)
     if len(hit) > 1 or not ("--info" in a or "--reveal" in a):
-        label = "projects are called" if exact else "projects match"
-        print(f"{len(hit)} {label} '{q}':" if len(hit) > 1 else f"Found '{hit[0]['name']}':")
+        label = "projects are called" if exact else "project names contain"
+        if len(hit) > 1:
+            print(f"{len(hit)} {label} '{q}':")
+        elif exact:
+            print(f"Found '{hit[0]['name']}':")
+        else:
+            print(f"No project is called exactly '{q}'. The closest is '{hit[0]['name']}'. "
+                  f"Ask the user before using it:")
         show(hit, None if "--all" in a else 15)
         if len(hit) > 1:
             print("Newest first. Rename the one you want in CapCut to tell them apart.")

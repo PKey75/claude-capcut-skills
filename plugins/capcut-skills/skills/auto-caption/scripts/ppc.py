@@ -25,7 +25,8 @@ import copy, difflib, glob, json, os, platform, re, shutil, struct, subprocess, 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SKILL = os.path.dirname(HERE)
 HOME = os.path.expanduser("~")
-DATA = os.environ.get("AUTO_CAPTION_DATA") or os.path.join(SKILL, "data")
+DATA = os.environ.get("AUTO_CAPTION_DATA") or os.path.join(
+    os.path.expanduser(os.environ.get("CAPCUT_SKILLS_HOME", "~/.capcut-skills")), "auto-caption")
 BACKUPS = os.path.join(DATA, "capcut-backups")
 CACHE = os.path.join(DATA, "cache")
 US, FR = 1_000_000, 1_000_000 / 30
@@ -189,16 +190,12 @@ def proj(name):
         if len(hit) == 1:
             return hit[0][1]
         if len(hit) > 1:
-            print(f"({len(hit)} projects are called '{hit[0][0]}' - using the newest, edited "
-                  f"{time.strftime('%d %b %H:%M', time.localtime(hit[0][3]))})")
-            return hit[0][1]
+            sys.exit(f"STOP: {len(hit)} CapCut projects are called '{hit[0][0]}'. Ask the user to rename one of them "
+                     f"in CapCut so the name is unique, then run again.")
     hit = [x for x in P if key(name) and key(name) in key(x[0])]
-    if len(hit) == 1:
-        print(f"(using {hit[0][0]})")
-        return hit[0][1]
     near = hit or P[:8]
-    sys.exit(f"STOP: {'several' if len(hit) > 1 else 'no'} CapCut project(s) match '{name}'. "
-             f"{'Matches' if hit else 'Recent'}: " + ", ".join(f'"{x[0]}"' for x in near[:8]))
+    sys.exit(f"STOP: no CapCut project is called exactly '{name}'. Ask the user which one they mean and use its exact name. "
+             f"{'Names that contain it' if hit else 'Recent'}: " + ", ".join(f'"{x[0]}"' for x in near[:8]))
 
 
 def cmd_find(q, show_all=False):
