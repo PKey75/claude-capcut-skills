@@ -2,7 +2,7 @@
 """Safe self-check after install. It never opens, clicks or controls CapCut and reads nothing inside a project.
 It checks the Mac, the tools and the settings, then runs the cut maths on a made-up sound and a made-up timeline.
 
-usage: .venv/bin/python selfcheck.py
+usage: ~/.capcut-skills/venv/bin/python selfcheck.py
 """
 import copy, json, os, platform, shutil, subprocess, sys, tempfile, wave
 
@@ -22,9 +22,10 @@ line(platform.machine() == "arm64", "Apple Silicon (M1 or newer)", "the transcri
 
 # 2. tools
 line(shutil.which("ffmpeg") is not None, "ffmpeg", "install it, for example: brew install ffmpeg")
+import config as _C0
 for h in ("click", "curtain", "ocr", "ocrfind", "ocrboxes"):
-    line(os.access(os.path.join(HERE, h), os.X_OK), "helper " + h,
-         "build it in this folder: for f in click curtain ocr ocrfind ocrboxes; do swiftc -O $f.swift -o $f; done")
+    line(os.access(_C0.tool(h), os.X_OK), "helper " + h + " (" + _C0.tool(h) + ")",
+         "in this tool folder: mkdir -p ~/.capcut-skills/bin && for f in click curtain ocr ocrfind ocrboxes; do swiftc -O $f.swift -o ~/.capcut-skills/bin/$f; done")
 
 # 3. Python packages
 try:
@@ -32,7 +33,7 @@ try:
     line(True, "numpy in this Python")
 except Exception:
     np = None
-    line(False, "numpy in this Python", "run this file with .venv/bin/python, or: .venv/bin/pip install numpy")
+    line(False, "numpy in this Python", "run this file with ~/.capcut-skills/venv/bin/python, or: ~/.capcut-skills/venv/bin/pip install numpy")
 
 # 4. settings
 try:
@@ -43,14 +44,14 @@ except Exception as e:
     line(False, "config.json readable", str(e))
 if CFG:
     py = CFG.WHISPER_PYTHON
-    line(os.path.exists(py), "whisper_python exists (" + py + ")", "create it: python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install mlx-whisper numpy")
+    line(os.path.exists(py), "whisper_python exists (" + py + ")", "create it: python3 -m venv ~/.capcut-skills/venv && ~/.capcut-skills/venv/bin/pip install --upgrade pip && ~/.capcut-skills/venv/bin/pip install mlx-whisper numpy")
     if os.path.exists(py):
         r = subprocess.run([py, "-c", "import mlx_whisper, numpy"], capture_output=True, text=True)
-        line(r.returncode == 0, "mlx-whisper and numpy import in whisper_python", ".venv/bin/pip install mlx-whisper numpy")
+        line(r.returncode == 0, "mlx-whisper and numpy import in whisper_python", "~/.capcut-skills/venv/bin/pip install mlx-whisper numpy")
     root = CFG.CAPCUT_PROJECTS
     ok = os.path.isdir(root)
     line(ok, "capcut_projects folder exists (" + root + ")",
-         "open CapCut once and make a project; if your projects are somewhere else, put that folder in config.json")
+         "open CapCut once and make a project; if your projects are somewhere else, put that folder in ~/.capcut-skills/config.json as capcut_projects")
     if ok:
         print("         " + str(sum(os.path.isdir(os.path.join(root, d)) for d in os.listdir(root))) + " project folders found (not opened)")
     try:

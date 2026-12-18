@@ -11,9 +11,9 @@ import argparse, glob, json, os, shutil, subprocess, sys, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import capcut_live as CL, live_cut as L, fast_edit as F
+import capcut_live as CL, live_cut as L, fast_edit as F, config as CFG
 
-CACHE = os.path.join(HERE, "tile_cache.json")
+CACHE = os.path.join(CFG.HOME_DIR, "tile_cache.json")
 T = {}
 
 
@@ -46,7 +46,7 @@ def main():
             for f in ("/tmp/capcut_curtain_up",):
                 if os.path.exists(f): os.remove(f)
             subprocess.run(["screencapture", "-x", "/tmp/capcut_freeze.png"])
-            cur = subprocess.Popen([os.path.join(HERE, "curtain"), "/tmp/capcut_freeze.png"])
+            cur = subprocess.Popen([CFG.tool("curtain"), "/tmp/capcut_freeze.png"])
             while not os.path.exists("/tmp/capcut_curtain_up"): time.sleep(0.01)
         mark("curtain up", t0)
         L.osa('click menu item "Back to home page" of menu 1 of menu bar item "CapCut" of menu bar 1')
@@ -79,7 +79,7 @@ def main():
         opened = False
         if xy:
             time.sleep(0.05)
-            subprocess.run([os.path.join(HERE, "click"), str(xy[0]), str(xy[1])])
+            subprocess.run([CFG.tool("click"), str(xy[0]), str(xy[1])])
             t_try = time.time()
             while time.time() - t_try < 2.5:
                 if os.path.exists(os.path.join(p, ".locked")): opened = True; break

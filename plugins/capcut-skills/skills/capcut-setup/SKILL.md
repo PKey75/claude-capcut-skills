@@ -17,16 +17,21 @@ below, SKILLS means the folder that holds this skill's folder (this skill's base
    exist and tell the user which are missing. For each missing one, tell the one command that installs it (python3 and
    swiftc come with `xcode-select --install`, ffmpeg with `brew install ffmpeg`) and wait for the user's yes before you
    run it.
-3. In SKILLS/reel-cut/tool build the five small helpers from their Swift source:
-   `for f in click curtain ocr ocrfind ocrboxes; do swiftc -O $f.swift -o $f; done`
-4. In the same folder make the Python environment. Ask first, it downloads about 800 MB:
-   `python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install mlx-whisper numpy`
+Everything the setup installs goes into one fixed folder, `~/.capcut-skills`, outside the plugin, so plugin updates
+never delete it and never download it again.
+
+3. From inside SKILLS/reel-cut/tool build the five small helpers from their Swift source into `~/.capcut-skills/bin`:
+   `mkdir -p ~/.capcut-skills/bin && for f in click curtain ocr ocrfind ocrboxes; do swiftc -O $f.swift -o ~/.capcut-skills/bin/$f; done`
+4. Make the Python environment in `~/.capcut-skills/venv`. Ask first, it downloads about 800 MB:
+   `python3 -m venv ~/.capcut-skills/venv && ~/.capcut-skills/venv/bin/pip install --upgrade pip && ~/.capcut-skills/venv/bin/pip install mlx-whisper numpy`
    If that fails with the default python3, use Apple's own /usr/bin/python3 for the first part instead.
-   auto-caption uses this same environment. Do not make a second one.
-5. Look at config.json in that folder. If the folder in "capcut_projects" does not exist on this Mac, find where CapCut
-   keeps its projects (look at folder names only, do not open any project), tell the user what you would change and
-   wait for the yes. Leave "timecode_region" as it is for now.
-6. Run the safe self-check in that folder: `.venv/bin/python selfcheck.py`. It does not touch CapCut. Tell the result in
+   auto-caption uses this same environment. Do not make a second one. If `~/.capcut-skills/venv` already works
+   (`~/.capcut-skills/venv/bin/python -c "import mlx_whisper, numpy"`), skip this step.
+5. Look at config.json in SKILLS/reel-cut/tool (the defaults). If the folder in "capcut_projects" does not exist on this
+   Mac, find where CapCut keeps its projects (look at folder names only, do not open any project), tell the user what
+   you would change and wait for the yes, then write it to `~/.capcut-skills/config.json` as
+   `{"capcut_projects": "<folder>"}`. Never edit the defaults file. Leave "timecode_region" as it is for now.
+6. Run the safe self-check from inside SKILLS/reel-cut/tool: `~/.capcut-skills/venv/bin/python selfcheck.py`. It does not touch CapCut. Tell the result in
    plain words. Fix what it marks MISSING, asking first.
 7. Run the safe self-check of the captions: `python3 SKILLS/auto-caption/scripts/ppc.py selfcheck`. It opens no
    project and does not touch CapCut. Tell the result in plain words and how many saved presets it found. If it says
@@ -40,5 +45,5 @@ below, SKILLS means the folder that holds this skill's folder (this skill's base
    Remind them that their caption style must be saved as a preset in CapCut first, and that the name to type is the one
    shown under "My presets".
 
-Note: the Python environment and the helpers live inside the plugin folder. If the plugin is updated or reinstalled
-and the self-check says they are missing, run this setup again.
+Note: the Python environment, the helpers, the backups and your settings live in `~/.capcut-skills`. A plugin update
+keeps them. To remove everything later, delete that folder after uninstalling the plugin.

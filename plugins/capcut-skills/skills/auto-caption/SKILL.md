@@ -16,7 +16,7 @@ Script: `scripts/ppc.py` next to this file (inside this skill's base directory).
 `python3`. Mac only (Apple Silicon), English speech, a 30 fps project.
 
 It listens with the same speech model and Python environment that the `reel-cut` skill of this pack installs
-(`reel-cut/tool/.venv`, in the sibling skill folder `reel-cut` of this plugin). Nothing is downloaded a second time. If `reel-cut` is not installed, `words`
+(`~/.capcut-skills/venv`, made by the capcut-setup skill). Nothing is downloaded a second time. If `reel-cut` is not installed, `words`
 stops and says so: run the capcut-setup skill first (the user says "set up my CapCut skills").
 
 First time on this Mac, or when a step fails: `python3 scripts/ppc.py selfcheck`. It opens no project and never

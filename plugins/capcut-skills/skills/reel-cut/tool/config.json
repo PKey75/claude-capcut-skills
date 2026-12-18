@@ -1,5 +1,5 @@
 {
   "capcut_projects": "~/Movies/CapCut/User Data/Projects/com.lveditor.draft",
-  "whisper_python": ".venv/bin/python",
+  "whisper_python": "venv/bin/python",
   "timecode_region": "1780,1395,260,30"
 }

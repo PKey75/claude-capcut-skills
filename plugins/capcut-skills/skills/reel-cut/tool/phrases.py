@@ -1,5 +1,5 @@
 """Speech map from the waveform + one transcription per phrase (accurate cut points).
-usage: .venv/bin/python phrases.py <wav16k> <out.json> [phrase_gap_s=0.3]"""
+usage: ~/.capcut-skills/venv/bin/python phrases.py <wav16k> <out.json> [phrase_gap_s=0.3]"""
 import json,sys,wave,numpy as np,mlx_whisper
 w=wave.open(sys.argv[1]);sr=w.getframerate();a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
 gap=float(sys.argv[3]) if len(sys.argv)>3 else 0.3

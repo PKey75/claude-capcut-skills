@@ -420,8 +420,9 @@ def cmd_add(p, names, y_text):
 # ------------------------------------------------------------------ words
 def whisper_python():
     """The Python that has mlx-whisper and numpy: the environment the reel-cut skill of this pack installs
-    (reel-cut/tool/.venv, next to this skill). Nothing is installed a second time."""
+    (~/.capcut-skills/venv). Nothing is installed a second time."""
     cands = [os.environ.get("AUTO_CAPTION_PYTHON"),
+             os.path.join(os.path.expanduser(os.environ.get("CAPCUT_SKILLS_HOME", "~/.capcut-skills")), "venv", "bin", "python"),
              os.path.join(os.path.dirname(SKILL), "reel-cut", "tool", ".venv", "bin", "python"),
              os.path.join(HOME, ".claude", "skills", "reel-cut", "tool", ".venv", "bin", "python")]
     for c in cands:
@@ -432,7 +433,7 @@ def whisper_python():
 
 
 NO_WHISPER = ("STOP: the speech model environment was not found. auto-caption listens with the same environment the reel-cut "
-              "skill of this pack installs (reel-cut/tool/.venv in your Claude skills folder). Install reel-cut first "
+              "skill of this pack installs (~/.capcut-skills/venv). Install reel-cut first "
               "(say: set up my CapCut skills), or set AUTO_CAPTION_PYTHON to a Python that has mlx-whisper and numpy.")
 
 
@@ -875,10 +876,10 @@ def cmd_selfcheck():
     if P:
         print("         newest: " + ", ".join(f'"{x[0]}"' for x in P[:5]))
     py = whisper_python()
-    line(bool(py), "speech model environment" + (f" ({py})" if py else ""), "install the reel-cut skill from this pack first: auto-caption uses its Python environment (reel-cut/tool/.venv)")
+    line(bool(py), "speech model environment" + (f" ({py})" if py else ""), "install the reel-cut skill from this pack first: auto-caption uses its Python environment (~/.capcut-skills/venv); say: set up my CapCut skills")
     if py:
         ok = subprocess.run([py, "-c", "import mlx_whisper, numpy"], capture_output=True).returncode == 0
-        line(ok, "mlx-whisper and numpy import there", "in the reel-cut tool folder: .venv/bin/pip install mlx-whisper numpy")
+        line(ok, "mlx-whisper and numpy import there", "~/.capcut-skills/venv/bin/pip install mlx-whisper numpy")
     line(fade_assets() is not None, "CapCut's Fade In and Fade Out animations are downloaded",
          "in CapCut select any clip, open Animation and click \"Fade In\" and \"Fade Out\" once; or build with xfade --no-fade")
     try:

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Caption plan from the CUT: word timings per kept piece (accurate), mapped to the edited timeline, chunked
 short (2-3 words, never across a pause/sentence end), each chunk assigned a preset by its on-screen time.
-usage: .venv/bin/python caption_plan.py <media> keeps.json [--jcut-overlaps "1,2,..."] [--anim 0.40] [--hold 0.20] > plan.json
+usage: ~/.capcut-skills/venv/bin/python caption_plan.py <media> keeps.json [--jcut-overlaps "1,2,..."] [--anim 0.40] [--hold 0.20] > plan.json
 """
 import argparse, json, subprocess, sys
 import numpy as np, mlx_whisper

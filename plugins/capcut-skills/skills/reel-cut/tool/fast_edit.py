@@ -42,13 +42,13 @@ def open_tile(name):
         if len(r) == 4:
             wx, wy, ww, wh = map(int, r)
             subprocess.run(["screencapture", "-x", "-R", f"{wx},{wy},{ww},{wh}", shot])
-            f = subprocess.run([os.path.join(HERE, "ocrfind"), shot, name], capture_output=True, text=True).stdout.split()
+            f = subprocess.run([CFG.tool("ocrfind"), shot, name], capture_output=True, text=True).stdout.split()
             if f:
                 fr = subprocess.run(["osascript", "-e", 'tell application "System Events" to get name of first process whose frontmost is true'],
                                     capture_output=True, text=True).stdout.strip()
                 if fr != "CapCut": sys.exit(f"STOP: {fr} is in front, not CapCut; not clicking (another app is in use)")
                 x, y = wx + int(f[0]) // 2, wy + int(f[1]) // 2      # Retina image pixels -> screen points
-                subprocess.run([os.path.join(HERE, "click"), str(x + 40), str(y - 75)])  # the thumbnail above the label
+                subprocess.run([CFG.tool("click"), str(x + 40), str(y - 75)])  # the thumbnail above the label
                 return (x + 40, y - 75)
         time.sleep(0.3)
     sys.exit(f"STOP: tile '{name}' not found on Home")

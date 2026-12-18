@@ -3,6 +3,8 @@
 then OCR the window: the timecode pair ("00:00:01:15 00:00:45:28") and the "Player" label -> player rectangle.
 Writes /tmp/capcut_regions.json {"tc": "x,y,w,h", "player": "x,y,w,h", "win": [...]} in screen points."""
 import json, os, re, subprocess, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import config as CFG
 HERE = os.path.dirname(os.path.abspath(__file__))
 
 
@@ -12,7 +14,7 @@ def regions():
     nums = list(map(int, r)); wins = [nums[i:i + 4] for i in range(0, len(nums) - 3, 4)]
     wx, wy, ww, wh = max(wins, key=lambda w: w[2] * w[3])
     subprocess.run(["screencapture", "-x", "-R", f"{wx},{wy},{ww},{wh}", "/tmp/capcut_win.png"])
-    out = subprocess.run([os.path.join(HERE, "ocrboxes"), "/tmp/capcut_win.png"], capture_output=True, text=True).stdout.splitlines()
+    out = subprocess.run([CFG.tool("ocrboxes"), "/tmp/capcut_win.png"], capture_output=True, text=True).stdout.splitlines()
     boxes = []
     for ln in out:
         p = ln.split(" ", 4)

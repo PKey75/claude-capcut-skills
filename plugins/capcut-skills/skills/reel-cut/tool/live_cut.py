@@ -12,7 +12,7 @@ import argparse, json, os, re, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import config as CFG
-OCR = os.path.join(HERE, "ocr")
+OCR = CFG.tool("ocr")
 SHOT = "/tmp/capcut_tc.png"
 
 
