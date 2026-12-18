@@ -10,7 +10,9 @@ Every caption is a real text layer cloned from your own preset. This is NOT CapC
   python3 ppc.py words   <project> [wrong=right ...]    word timings of the cut timeline -> words.json   (needs the speech model)
   python3 ppc.py plan    <project> [--max 16]           draft caption plan -> caps.json  (Claude then edits it)
   python3 ppc.py check   <project> [--max 16]           every line <= max, every word used once, in order
-  python3 ppc.py build   <project> [--write]            one clone of the preset per caption, preset removed, own track
+  python3 ppc.py build   <project> [--write] [--xfade]  one clone of the preset per caption, preset removed, own track
+                                                         (--xfade: the crossfade below too, in the same write)
+  python3 ppc.py save    <project>                      CapCut saves a project only when it closes: close + reopen it
   python3 ppc.py xfade   <project> [--write] [--no-fade]  two alternating tracks + Fade In/Out crossfade
 
 <project> = the project's name as CapCut shows it (case, spaces and part of the name are fine), or "open".
@@ -892,6 +894,35 @@ def cmd_selfcheck():
     print("Not checked here: that your preset is a caption (text) design, and how the captions look in CapCut. Check those on a copy of a project.")
 
 
+def is_open(p):
+    return os.path.exists(os.path.join(p, ".locked")) and capcut_started() is not None
+
+
+def through_reload(p, argv):
+    """The project is open in CapCut: close it, run this same command, reopen it (reel-cut's reload, the screen
+    freezes for a moment). Returns False when the reload tool is not installed, so the caller stops as before."""
+    tool = os.path.normpath(os.path.join(SKILL, "..", "reel-cut", "tool", "instant_edit.py"))
+    home = os.path.expanduser(os.environ.get("CAPCUT_SKILLS_HOME", "~/.capcut-skills"))
+    if os.environ.get("CAPCUT_IN_RELOAD") or not os.path.isfile(tool) or \
+            not all(os.path.isfile(os.path.join(home, "bin", h)) for h in ("click", "curtain")):
+        return False
+    try:
+        name = json.load(open(os.path.join(p, "draft_meta_info.json"), encoding="utf-8")).get("draft_name") or os.path.basename(p)
+    except (OSError, ValueError):
+        name = os.path.basename(p)
+    py = os.path.join(home, "venv", "bin", "python")
+    py = py if os.path.isfile(py) else sys.executable
+    print(f"(the project is open in CapCut: closing it, writing, reopening it)")
+    r = subprocess.run([py, tool, p, name, "--then", sys.executable, os.path.abspath(__file__), argv[0], name] + argv[2:])
+    if r.returncode == 3:
+        sys.exit(1)                                   # the write itself stopped; its message is above
+    if r.returncode:
+        sys.exit(f"STOP: the automatic reload did not finish (see above). If CapCut is on its home screen, run the same "
+                 f"command again; if it keeps failing, go to CapCut's home screen yourself (CapCut menu > Back to home "
+                 f"page), run it again, then double-click the project to reopen it.")
+    sys.exit(0)
+
+
 if __name__ == "__main__":
     a = sys.argv[1:]
     if not a or a[0] in ("-h", "--help", "help"):
@@ -901,11 +932,18 @@ if __name__ == "__main__":
     if a[0] in ("find", "presets"):
         q = " ".join(x for x in a[1:] if x != "--all")
         (cmd_find if a[0] == "find" else cmd_presets)(q, "--all" in a); sys.exit()
-    if a[0] not in ("add", "inspect", "words", "plan", "check", "build", "xfade"):
+    if a[0] not in ("add", "inspect", "words", "plan", "check", "build", "xfade", "save"):
         sys.exit(__doc__)
     if len(a) < 2:
         sys.exit(f"STOP: `{a[0]}` needs a project: ppc.py {a[0]} \"<project name>\"  (or `open` for the project open in CapCut). `ppc.py find` lists yours.")
     cmd, p = a[0], proj(a[1])
+    writes = cmd in ("add", "save") or (cmd in ("build", "xfade") and "--write" in a)
+    if cmd == "build" and "--xfade" in a and "--no-fade" not in a and not fade_assets():
+        sys.exit(NO_FADES)                            # before anything is written, so the build is not left half done
+    if writes and is_open(p):
+        through_reload(p, a)
+    if cmd == "save":
+        print("Saved: the project file is up to date."); sys.exit()
     rest, opt, i = [], {}, 2
     while i < len(a):                                                    # options with a value: --max 16, --y -0.40
         if a[i] in ("--max", "--y") and i + 1 < len(a):
@@ -923,5 +961,8 @@ if __name__ == "__main__":
     elif cmd == "words": cmd_words(p, [x for x in words if "=" in x])
     elif cmd == "plan": cmd_plan(p, mx)
     elif cmd == "check": cmd_check(p, mx)
-    elif cmd == "build": cmd_build(p, "--write" in flags)
+    elif cmd == "build":
+        cmd_build(p, "--write" in flags)
+        if "--xfade" in flags:
+            cmd_xfade(p, "--write" in flags, "--no-fade" not in flags)
     elif cmd == "xfade": cmd_xfade(p, "--write" in flags, "--no-fade" not in flags)

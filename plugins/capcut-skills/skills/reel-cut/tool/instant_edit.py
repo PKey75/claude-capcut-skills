@@ -5,6 +5,8 @@ to open, then drops the curtain: the viewer sees the timeline jump from before t
 
 usage: python3 instant_edit.py "<folder>" "<project>" keeps.json [--jcuts]
        python3 instant_edit.py "<folder>" "<project>" --restore <backup>
+       python3 instant_edit.py "<folder>" "<project>" --then <command ...> [:: <command ...>]
+         (--then: run other tools' writes, for example auto-caption's, while the project is closed; always last)
 Tile position cache: tile_cache.json (filled on the first run by OCR, like fast_edit.py).
 """
 import argparse, glob, json, os, shutil, subprocess, sys, time
@@ -25,7 +27,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("folder"); ap.add_argument("tile"); ap.add_argument("keeps", nargs="?")
     ap.add_argument("--restore"); ap.add_argument("--jcuts", action="store_true"); ap.add_argument("--no-curtain", action="store_true")
+    ap.add_argument("--then", nargs=argparse.REMAINDER)
     a = ap.parse_args()
+    then_failed = 0
     cand = [os.path.join(CL.ROOT, a.folder), os.path.join(CL.ROOT, a.tile)]
     p = next((c for c in cand if os.path.isdir(c)), None) or sys.exit("STOP: project folder not found")
     # prepare the new draft BEFORE touching CapCut (all slow work happens off screen)
@@ -64,6 +68,20 @@ def main():
         if a.restore:
             for src in [os.path.join(a.restore, "draft_info.json")] + glob.glob(os.path.join(a.restore, "Timelines", "*", "draft_info.json")):
                 shutil.copy2(src, os.path.join(p, os.path.relpath(src, a.restore)))
+        elif a.then:
+            cmds, cur_cmd = [], []
+            for x in a.then:
+                if x == "::":
+                    if cur_cmd: cmds.append(cur_cmd)
+                    cur_cmd = []
+                else:
+                    cur_cmd.append(x)
+            if cur_cmd: cmds.append(cur_cmd)
+            env = dict(os.environ, CAPCUT_IN_RELOAD="1")
+            for c in cmds:
+                r = subprocess.run(c, env=env)
+                if r.returncode:
+                    then_failed = r.returncode; break      # still reopen the project below
         elif keeps is not None:
             CL.backup(p)
             import jcuts as J
@@ -98,6 +116,12 @@ def main():
         time.sleep(0.3)                           # let the timeline draw before revealing
         if cur: cur.kill()
         mark("curtain down", t0)
+        if a.then:
+            print("steps (s):", T, "| project reopened")
+            if then_failed:
+                print("(the project was reopened; the write above stopped, see its message)")
+                sys.exit(3)
+            return
         tot = F.wait_total(round(want / CL.US * 30))
         ok = tot is not None
         print("steps (s):", T, "| total on timeline:", (round(tot / 30, 2) if ok else "MISMATCH"))

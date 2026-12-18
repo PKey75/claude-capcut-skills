@@ -28,12 +28,15 @@ touches CapCut. Fix what it marks MISSING, asking the user first.
   layers to it." The script also saves a backup of the project folder before every write.
 - The video is already cut. Captions follow the main track as it is now (after `/reel-cut` is the usual moment).
 - The caption design is saved as a preset in CapCut. The name to type is the one shown under "My presets".
-- The project is closed in CapCut (CapCut is on its home screen) for every step that writes: `add`, `build`, `xfade`.
+- The user never goes to CapCut's menu. CapCut only saves a project when it closes and overwrites anything written
+  while it is open, so every step that writes (`add`, `build`, `xfade`, `save`) closes the open project, writes and
+  reopens it by itself: the same reload as `/reel-cut` (the screen freezes for a moment). It needs the permissions
+  from setup and CapCut's menus in English. If the reload cannot run, the command stops and says what to do.
 
 ## Steps
 
-0. **Which project, which presets.** Every command takes a project name, loosely: "cut test", "CUTTEST", "reel 1" all
-   work (case, spaces and part of the name are fine when only one project matches). No name given = `open` (the project
+0. **Which project, which presets.** Every command takes the project's whole name as CapCut shows it; case and
+   spaces do not matter ("cut test" finds "CUT TEST"), part of a name is never used. No name given = `open` (the project
    open in CapCut, else the last one edited); say which one you picked. `ppc.py find [text]` lists projects newest
    first, `*` = open in CapCut. Several matches: show them and ask.
    - A preset name the user typed is checked against the library: `ppc.py presets [text]` lists the names. A name
@@ -41,12 +44,9 @@ touches CapCut. Fix what it marks MISSING, asking the user first.
      Never guess a preset.
    - No name given: use the preset(s) the user dropped on the timeline (skip `add`).
 
-1. **Close the project in CapCut.** CapCut only writes its project file when the project closes, and it overwrites
-   anything written while it is open. Ask the user to go to the home screen (CapCut menu > Back to home page), or do
-   it for them if the app you run in has the Accessibility permission (the reel-cut install sets it up) and CapCut's
-   menus are in English:
-   `osascript -e 'tell application "System Events" to tell process "CapCut" to click menu item "Back to home page" of menu 1 of menu bar item "CapCut" of menu bar 1'`
-   Wait until the file `.locked` in the project folder is gone (`ppc.py find` shows no `*` in front of the project).
+1. **Make sure the file is current.** Right after `/reel-cut` it is. If the user changed the project by hand since
+   (for example dropped the preset on the timeline), run `ppc.py save <project>` first: it closes and reopens the
+   project so CapCut saves it. Never ask the user to go to the home screen.
 2. **Load the preset(s) by name:** `ppc.py add <project> "<preset name>" ["<name 2>" ...]`. Each lands above the video,
    in the caption zone under the chin (text centred at y -0.40, or `--y <value>`; 0 is the middle of the frame, -1 the
    bottom edge). Skip this when the user dropped the preset by hand.
@@ -83,17 +83,17 @@ touches CapCut. Fix what it marks MISSING, asking the user first.
 7. **Check:** `ppc.py check <project> [--max 16]`. Fix whatever it reports. A "does not match what is said" error can
    also be the transcript's fault (a small word like "for" was missed): compare with the transcript or run `words`
    again; when the captions are right, correct `words.json` and check again.
-8. **Build:** `ppc.py build <project> --write`. It backs the project up, clones the whole preset once per caption (every
+8. **Build and crossfade, one command:** `ppc.py build <project> --write --xfade`. It backs the project up, clones the whole preset once per caption (every
    id renewed, so each clone renders on its own), keeps the preset's position and scale, puts the words in, drops
    unused slots, removes the loaded preset clip and adds a `captions` track on top. For a `row` preset it spaces the
    words with even gaps and centres the line. Without `--write` it is a dry run.
-9. **Crossfade:** `ppc.py xfade <project> --write`. Captions alternate between two tracks; each starts 4 frames before its
+9. **The crossfade** (the `--xfade` part; alone: `ppc.py xfade <project> --write`). Captions alternate between two tracks; each starts 4 frames before its
    first word with a 2-frame Fade In, stays up until the next caption has arrived (through pauses), overlaps it by 3 frames
    and leaves with a 2-frame Fade Out. After a silence longer than 1.5 s a caption ends 0.5 s after its last word.
    The words themselves fade in 0.20 s into the caption: the clip arrives first, the words land a beat later.
    If it stops because CapCut has not downloaded Fade In and Fade Out yet, tell the user the fix it prints, or run it
    with `--no-fade` (hard cuts, no overlap).
-10. **Reopen** the project: ask the user to double-click it on CapCut's home screen. Ask them to look at a few
+10. **Look.** The project reopens by itself with the captions on the timeline. Ask the user to look at a few
     captions: a two-line one, a one-line one, a word-by-word run, one after a long pause. Say plainly what you
     checked yourself and what only they can see.
 
@@ -131,7 +131,10 @@ this file so the next video gets it. Never redo a whole build over their hand ed
   If they have no caption style at all, pass on the last line it prints, once: they can build their own, or use
   ready-made ones (the Key Plugs guide: https://github.com/PKey75/claude-capcut-skills/blob/main/KEY-PLUGS-GUIDE.md). Do not bring this up in a run that works.
 - **"the preset ... holds no text layer"**: that preset is not a caption design. Ask for another one.
-- **"the project looks open in CapCut"**: go to CapCut's home screen first. Nothing was written.
+- **"the project looks open in CapCut"** or **"the automatic reload did not finish"**: the reload could not close the
+  project (a permission is missing, or CapCut's menus are not in English). Nothing was written. Fix the permission
+  (setup lists them), or ask the user to go to CapCut's home screen once (CapCut menu > Back to home page), run the
+  same command again, then double-click the project to reopen it.
 - **"the speech model environment was not found"**: install `reel-cut` from this pack first.
 - **The captions are in the file but CapCut shows the old timeline**: the project was open during the write, so
   CapCut wrote its own version back. Close it, restore the newest backup, and run `build` and `xfade` again.
