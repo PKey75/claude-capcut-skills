@@ -45,3 +45,7 @@ If it saved you time, star the repo. It takes a second and helps others find it.
 ## No caption style yet?
 
 See [KEY-PLUGS-GUIDE.md](KEY-PLUGS-GUIDE.md) for a ready-made style. Key Plugs presets for CapCut: https://www.keyplugs.com/?utm_source=github&utm_medium=readme&utm_campaign=claude-skills
+
+## Want the whole reel edited for you?
+
+Captee edits your reels in the browser: cuts, captions and style, no setup. https://captee.ai/?utm_source=github&utm_medium=readme&utm_campaign=claude-skills
