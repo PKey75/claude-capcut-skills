@@ -1,7 +1,7 @@
 {
   "name": "capcut-skills",
   "description": "Claude Code skills for CapCut on Mac: find a project, cut a raw talking-head clip with J-cuts, and caption it with your own preset.",
-  "version": "1.2.5",
+  "version": "1.2.6",
   "author": { "name": "Patrik Key" },
   "homepage": "https://github.com/PKey75/claude-capcut-skills",
   "repository": "https://github.com/PKey75/claude-capcut-skills",

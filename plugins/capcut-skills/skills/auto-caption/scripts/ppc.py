@@ -938,8 +938,12 @@ if __name__ == "__main__":
         sys.exit(f"STOP: `{a[0]}` needs a project: ppc.py {a[0]} \"<project name>\"  (or `open` for the project open in CapCut). `ppc.py find` lists yours.")
     cmd, p = a[0], proj(a[1])
     writes = cmd in ("add", "save") or (cmd in ("build", "xfade") and "--write" in a)
-    if cmd == "build" and "--xfade" in a and "--no-fade" not in a and not fade_assets():
-        sys.exit(NO_FADES)                            # before anything is written, so the build is not left half done
+    if ((cmd == "build" and "--xfade" in a) or cmd == "xfade") and "--write" in a and "--no-fade" not in a \
+            and not fade_assets():
+        print("Note: CapCut has not downloaded its Fade In and Fade Out animations on this Mac yet, so the captions "
+              "change with hard cuts this time. For the soft crossfade: in CapCut select any clip, open Animation, click "
+              "Fade In and Fade Out once, then run the crossfade again.")
+        a.append("--no-fade")                         # before the reload, so the run inside it gets it too
     if writes and is_open(p):
         through_reload(p, a)
     if cmd == "save":

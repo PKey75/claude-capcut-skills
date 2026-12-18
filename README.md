@@ -2,21 +2,31 @@
 
 Claude Code skills that find your CapCut project, cut your raw talking-head clip with J-cuts, and caption it with your own preset, on a Mac.
 
-## Install (3 steps)
+## Install (one paste)
 
-1. In Claude Code, add this repo:
+Open Claude Code on your Mac and paste this:
 
-   ```text
-   /plugin marketplace add PKey75/claude-capcut-skills
-   ```
+```text
+Install and set up the CapCut skills from github.com/PKey75/claude-capcut-skills
+```
 
-2. Install the plugin:
+Claude installs the skills, checks your Mac and asks before it downloads anything (about 2 GB, once).
+You do two things yourself: switch on two Mac permissions (Claude opens the right page for you), then quit and
+reopen Claude Code. After that, just say what you want, for example `cut my CapCut project MY TEST`.
 
-   ```text
-   /plugin install capcut-skills@capcut-skills
-   ```
+Prefer to type it yourself? In Claude Code: `/plugin marketplace add PKey75/claude-capcut-skills`, then
+`/plugin install capcut-skills@capcut-skills`, restart Claude Code and say `set up my CapCut skills`.
 
-3. Restart Claude Code, then say: `set up my CapCut skills`. Claude checks your Mac and asks before it installs anything (about 2 GB in total, once).
+### For Claude: how to install this
+
+If a user asked you to install these skills, do exactly this:
+
+1. Run: `claude plugin marketplace add PKey75/claude-capcut-skills && claude plugin install capcut-skills@capcut-skills`
+   (if `claude` is not found, ask the user to type the two `/plugin` lines above, then go on).
+2. Set up in this same session, no restart needed for it: find the setup file with
+   `ls -d "${CLAUDE_CONFIG_DIR:-$HOME/.claude}"/plugins/cache/capcut-skills/capcut-skills/*/skills/capcut-setup/SKILL.md | sort -V | tail -1`,
+   read it and follow it. Its SKILLS folder is the `skills` folder in that path.
+3. The skills load the next time Claude Code starts. Setup ends by telling the user to quit and reopen it.
 
 ## Requirements
 

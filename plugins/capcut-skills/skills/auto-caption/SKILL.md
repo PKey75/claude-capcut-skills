@@ -91,8 +91,8 @@ touches CapCut. Fix what it marks MISSING, asking the user first.
    first word with a 2-frame Fade In, stays up until the next caption has arrived (through pauses), overlaps it by 3 frames
    and leaves with a 2-frame Fade Out. After a silence longer than 1.5 s a caption ends 0.5 s after its last word.
    The words themselves fade in 0.20 s into the caption: the clip arrives first, the words land a beat later.
-   If it stops because CapCut has not downloaded Fade In and Fade Out yet, tell the user the fix it prints, or run it
-   with `--no-fade` (hard cuts, no overlap).
+   If CapCut has not downloaded Fade In and Fade Out yet, it makes hard cuts instead and prints a note: pass the
+   note on (one click in CapCut, then `ppc.py xfade <project> --write` gives the soft crossfade).
 10. **Look.** The project reopens by itself with the captions on the timeline. Ask the user to look at a few
     captions: a two-line one, a one-line one, a word-by-word run, one after a long pause. Say plainly what you
     checked yourself and what only they can see.

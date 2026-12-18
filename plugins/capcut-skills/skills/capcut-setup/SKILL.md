@@ -38,9 +38,15 @@ never delete it and never download it again.
    the Fade In and Fade Out animations are missing, tell the fix it prints; the user does that later in CapCut.
 8. Check that the project finder runs: `python3 SKILLS/capcut-find/scripts/capcut_find.py --where`. It only prints the
    folder where CapCut keeps projects.
-9. Finish with a short list: what is installed and where, what is still missing, and the three macOS permissions the
-   user has to switch on for the app Claude Code runs in (Accessibility, Automation, Screen Recording), with the place
-   in System Settings > Privacy & Security. Then tell the user to restart Claude Code and try, on a test project:
+9. **Mac permissions.** Name the app Claude Code runs in (`echo $TERM_PROGRAM`: Apple_Terminal = Terminal,
+   iTerm.app = iTerm, vscode = Visual Studio Code or Cursor; the Claude app = Claude). Open the two pages for the user,
+   one at a time, and ask them to switch that app on in each (you never switch it yourself):
+   `open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"` (Accessibility), then
+   `open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"` (Screen Recording).
+   If the app is not in the list, they click +, pick it and switch it on. The third one, Automation, asks by itself
+   the first time a cut runs: they click OK.
+10. Finish with a short list: what is installed, and anything still missing. Then tell the user to quit Claude Code's
+   app completely and open it again (the permissions need it, and it loads the skills), then try, on a test project:
    `cut my CapCut project NAME OF YOUR TEST PROJECT` (or `/capcut-skills:reel-cut NAME OF YOUR TEST PROJECT`), then `Auto-caption using "NAME OF YOUR PRESET"` (or `/capcut-skills:auto-caption`). Finding a project: `find my CapCut project NAME` (or `/capcut-skills:capcut-find`).
    Remind them that their caption style must be saved as a preset in CapCut first, and that the name to type is the one
    shown under "My presets".
