@@ -7,7 +7,7 @@ Claude Code skills that find your CapCut project, cut your raw talking-head clip
 1. In Claude Code, add this repo:
 
    ```text
-   /plugin marketplace add OWNER/claude-capcut-skills
+   /plugin marketplace add PKey75/claude-capcut-skills
    ```
 
 2. Install the plugin:
