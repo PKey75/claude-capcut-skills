@@ -1,0 +1,12 @@
+{
+  "name": "capcut-skills",
+  "description": "Skills for editing in CapCut with Claude Code on a Mac.",
+  "owner": { "name": "Patrik Key" },
+  "plugins": [
+    {
+      "name": "capcut-skills",
+      "source": "./plugins/capcut-skills",
+      "description": "Claude Code skills for CapCut on Mac: find a project, cut a raw talking-head clip with J-cuts, and caption it with your own preset."
+    }
+  ]
+}

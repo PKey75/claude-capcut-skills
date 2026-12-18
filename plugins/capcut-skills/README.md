@@ -1,0 +1,47 @@
+# Claude + CapCut Skills
+
+Claude Code skills that find your CapCut project, cut your raw talking-head clip with J-cuts, and caption it with your own preset, on a Mac.
+
+## Install (3 steps)
+
+1. In Claude Code, add this repo:
+
+   ```text
+   /plugin marketplace add OWNER/claude-capcut-skills
+   ```
+
+2. Install the plugin:
+
+   ```text
+   /plugin install capcut-skills@capcut-skills
+   ```
+
+3. Restart Claude Code, then say: `set up my CapCut skills`. Claude checks your Mac and asks before it installs anything (about 4 GB, once).
+
+## Requirements
+
+- A Mac with Apple Silicon (M1 or newer). Windows is not supported yet.
+- A paid Claude plan with Claude Code.
+- CapCut desktop for Mac, English menus, on a Retina screen.
+
+## The commands
+
+- `/capcut-find <project name>` finds your CapCut project by name.
+- `/reel-cut <project name>` cuts your raw clip (last clean take of every line, pauses and restarts out) and adds J-cuts. Your open timeline updates on screen. This is the "reload tool".
+- `Auto-caption using "<your preset name>"` builds real text layers, one per caption, from your own saved preset (the name shown under "My presets" in CapCut). This is not CapCut's auto captions button.
+
+Work on a copy of your project. Not affiliated with CapCut, and a CapCut update can break it. Made by Patrik Key (@itspatrikkey).
+
+## If it gets stuck
+
+The screen looks frozen while the tool reloads the project. Open Spotlight (Cmd + Space), type `Terminal`, press Enter, type `pkill curtain` and press Enter. Or tell Claude: "run pkill curtain".
+
+More fixes are inside each skill. Ask Claude: "run the selfcheck from the reel-cut skill and tell me what is missing".
+
+## Like it?
+
+If it saved you time, star the repo. It takes a second and helps others find it.
+
+## No caption style yet?
+
+See [KEY-PLUGS-GUIDE.md](KEY-PLUGS-GUIDE.md) for a ready-made style. Key Plugs presets for CapCut: https://www.keyplugs.com/?utm_source=github&utm_medium=readme&utm_campaign=claude-skills

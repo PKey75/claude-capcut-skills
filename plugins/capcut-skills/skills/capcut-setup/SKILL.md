@@ -1,0 +1,44 @@
+---
+name: capcut-setup
+description: One-time setup for the Claude + CapCut skills (capcut-find, reel-cut, auto-caption) on a Mac. Use when the user says "set up my CapCut skills", "install the CapCut skills", "finish the CapCut setup", or when reel-cut or auto-caption stop because the speech environment or the helper tools are missing.
+---
+
+# CapCut skills setup
+
+Go step by step and tell the user in plain words what you are doing. Ask before you install or download anything.
+During setup never open, change or control CapCut or any CapCut project. Never change a system setting yourself.
+
+The three skills sit next to this one in the same plugin: `capcut-find`, `reel-cut` and `auto-caption`. In the steps
+below, SKILLS means the folder that holds this skill's folder (this skill's base directory, one level up). So
+`SKILLS/reel-cut/tool` is the reel-cut tool folder.
+
+1. Read the SKILL.md of capcut-find, reel-cut and auto-caption in SKILLS first.
+2. Check the Mac. It must be a Mac with Apple Silicon (`uname -m` says arm64). Check that python3, swiftc and ffmpeg
+   exist and tell the user which are missing. For each missing one, tell the one command that installs it (python3 and
+   swiftc come with `xcode-select --install`, ffmpeg with `brew install ffmpeg`) and wait for the user's yes before you
+   run it.
+3. In SKILLS/reel-cut/tool build the five small helpers from their Swift source:
+   `for f in click curtain ocr ocrfind ocrboxes; do swiftc -O $f.swift -o $f; done`
+4. In the same folder make the Python environment. Ask first, it downloads about 800 MB:
+   `python3 -m venv .venv && .venv/bin/pip install --upgrade pip && .venv/bin/pip install mlx-whisper numpy`
+   If that fails with the default python3, use Apple's own /usr/bin/python3 for the first part instead.
+   auto-caption uses this same environment. Do not make a second one.
+5. Look at config.json in that folder. If the folder in "capcut_projects" does not exist on this Mac, find where CapCut
+   keeps its projects (look at folder names only, do not open any project), tell the user what you would change and
+   wait for the yes. Leave "timecode_region" as it is for now.
+6. Run the safe self-check in that folder: `.venv/bin/python selfcheck.py`. It does not touch CapCut. Tell the result in
+   plain words. Fix what it marks MISSING, asking first.
+7. Run the safe self-check of the captions: `python3 SKILLS/auto-caption/scripts/ppc.py selfcheck`. It opens no
+   project and does not touch CapCut. Tell the result in plain words and how many saved presets it found. If it says
+   the Fade In and Fade Out animations are missing, tell the fix it prints; the user does that later in CapCut.
+8. Check that the project finder runs: `python3 SKILLS/capcut-find/scripts/capcut_find.py --where`. It only prints the
+   folder where CapCut keeps projects.
+9. Finish with a short list: what is installed and where, what is still missing, and the three macOS permissions the
+   user has to switch on for the app Claude Code runs in (Accessibility, Automation, Screen Recording), with the place
+   in System Settings > Privacy & Security. Then tell the user to restart Claude Code and try, on a test project:
+   `/capcut-find <project name>`, `/reel-cut <project name>`, `Auto-caption using "<my preset name>"`.
+   Remind them that their caption style must be saved as a preset in CapCut first, and that the name to type is the one
+   shown under "My presets".
+
+Note: the Python environment and the helpers live inside the plugin folder. If the plugin is updated or reinstalled
+and the self-check says they are missing, run this setup again.

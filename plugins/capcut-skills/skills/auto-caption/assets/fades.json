@@ -1,0 +1,39 @@
+{
+ "_note": "CapCut's own Fade In and Fade Out clip animations. \"path\" is filled in when the script runs, from this Mac's CapCut effect cache.",
+ "Fade Out": {
+  "id": "6798320902548230669",
+  "type": "out",
+  "start": 408632,
+  "duration": 58034,
+  "path": "",
+  "platform": "all",
+  "resource_id": "6798320902548230669",
+  "third_resource_id": "6798320902548230669",
+  "source_platform": 1,
+  "name": "Fade Out",
+  "category_id": "2037708371",
+  "category_name": "Trending-2",
+  "panel": "video",
+  "material_type": "video",
+  "anim_adjust_params": null,
+  "request_id": ""
+ },
+ "Fade In": {
+  "id": "6798320778182922760",
+  "type": "in",
+  "start": 0,
+  "duration": 56497,
+  "path": "",
+  "platform": "all",
+  "resource_id": "6798320778182922760",
+  "third_resource_id": "6798320778182922760",
+  "source_platform": 1,
+  "name": "Fade In",
+  "category_id": "2037708296",
+  "category_name": "Trending1",
+  "panel": "video",
+  "material_type": "video",
+  "anim_adjust_params": null,
+  "request_id": ""
+ }
+}

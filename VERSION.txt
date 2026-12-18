@@ -1,0 +1,13 @@
+Claude + CapCut skills (free pack), version 1.2 (27 Nov 2026)
+
+New in 1.2:
+- Two more skills in the pack: capcut-find (find a project by name) and auto-caption (captions from your own preset).
+- One install prompt sets up all three.
+- auto-caption uses the speech model reel-cut installs. No second download.
+- KEY-PLUGS-GUIDE.md: how to use a ready-made Key Plugs style with the caption skill.
+- reel-cut is the same as in 1.1.
+
+Changed in 1.1 (reel-cut):
+- The screen cover is always removed when the tool stops, also when a step fails.
+- If the project does not close within 8 seconds the tool stops and says why.
+- The timecode is found on screen each time, so the length check works on other screen layouts.
