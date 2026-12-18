@@ -34,3 +34,21 @@ folder is found too), so nothing has to be set up. Script: `scripts/capcut_find.
   (`/reel-cut` also needs the folder from `--info`).
 - Not found at all: CapCut keeps projects somewhere unusual. Ask the user to open CapCut > Settings > Projects, then
   run with `CAPCUT_DRAFTS="<that folder>" python3 scripts/capcut_find.py ...`. `--where` prints the folder in use.
+
+## Always end with the next step
+
+The user should never have to remember a command. End every run (finished, or stopped with a fix) with one short
+block they can copy, filled in with the REAL names from this run (their project name, their preset name), never with
+placeholders when you know the name. Exactly this shape, plain words, no other text after it:
+
+Next step:
+To {goal}, type:
+{line}
+
+Give at most two of these. The slash form of every command starts with the plugin name: `/capcut-skills:`.
+
+After a project is found, end with:
+
+Next step:
+To cut this project with J-cuts, type:
+cut my CapCut project <its exact name>     (or: /capcut-skills:reel-cut <its exact name>)

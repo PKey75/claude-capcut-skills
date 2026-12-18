@@ -139,6 +139,26 @@ this file so the next video gets it. Never redo a whole build over their hand ed
 - **A CapCut update changed something and nothing works**: restore the backup and tell the user plainly. This skill
   depends on how CapCut stores projects and presets, and that can change.
 
+## Always end with the next step
+
+The user should never have to remember a command. End every run (finished, or stopped with a fix) with one short
+block they can copy, filled in with the REAL names from this run (their project name, their preset name), never with
+placeholders when you know the name. Exactly this shape, plain words, no other text after it:
+
+Next step:
+To {goal}, type:
+{line}
+
+Give at most two of these. The slash form of every command starts with the plugin name: `/capcut-skills:`.
+
+After the captions are built, end with:
+
+Next step:
+To try another caption style, type:
+Auto-caption using "<another of their preset names>"
+To cut your next raw clip, type:
+cut my CapCut project <project name>
+
 ## Your own rules
 
 (Rules you learn from this user's hand fixes go here.)

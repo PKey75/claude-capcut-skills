@@ -96,3 +96,25 @@ what changed (frames, level at the cut, which take) and say the rule you learned
   Or, with the project closed in CapCut, copy the backup's `draft_info.json` files back by hand.
 - **The transcript loops** ("as as as"): `~/.capcut-skills/venv/bin/python transcribe_patch.py <wav> <from s> <to s> <out.json>` for that span.
 - **"osascript: ..." errors:** a permission is missing or CapCut is not running: preflight step 2.
+
+## Always end with the next step
+
+The user should never have to remember a command. End every run (finished, or stopped with a fix) with one short
+block they can copy, filled in with the REAL names from this run (their project name, their preset name), never with
+placeholders when you know the name. Exactly this shape, plain words, no other text after it:
+
+Next step:
+To {goal}, type:
+{line}
+
+Give at most two of these. The slash form of every command starts with the plugin name: `/capcut-skills:`.
+
+After a cut, list the user's saved caption presets (`python3 <this plugin's skills folder>/auto-caption/scripts/ppc.py presets`,
+newest first) and end with:
+
+Next step:
+To caption this video with your own caption style, type:
+Auto-caption using "<their newest preset name>"     (or: /capcut-skills:auto-caption <their newest preset name>)
+
+If they have no saved preset, say first: build one caption style in CapCut and save it as a preset; its name is shown
+under "My presets".

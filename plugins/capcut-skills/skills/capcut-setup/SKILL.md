@@ -47,3 +47,23 @@ never delete it and never download it again.
 
 Note: the Python environment, the helpers, the backups and your settings live in `~/.capcut-skills`. A plugin update
 keeps them. To remove everything later, delete that folder after uninstalling the plugin.
+
+## Always end with the next step
+
+The user should never have to remember a command. End every run (finished, or stopped with a fix) with one short
+block they can copy, filled in with the REAL names from this run (their project name, their preset name), never with
+placeholders when you know the name. Exactly this shape, plain words, no other text after it:
+
+Next step:
+To {goal}, type:
+{line}
+
+Give at most two of these. The slash form of every command starts with the plugin name: `/capcut-skills:`.
+
+After setup, run `python3 SKILLS/capcut-find/scripts/capcut_find.py` and take the newest project name, then end with:
+
+Next step:
+To cut your raw clip with J-cuts (try it on a copy of a project first), type:
+cut my CapCut project <newest project name>     (or: /capcut-skills:reel-cut <newest project name>)
+
+If there are no projects yet, tell them to make one in CapCut with one raw talking-head clip first.
