@@ -11,7 +11,7 @@ Install and set up the CapCut skills from github.com/PKey75/claude-capcut-skills
 ```
 
 Claude installs the skills, checks your Mac and asks before it downloads anything (about 2 GB, once).
-You do two things yourself: switch on two Mac permissions (Claude opens the right page for you), then quit and
+You do two things yourself: switch on two Mac permissions (Claude opens each page for you), then quit and
 reopen Claude Code. After that, just say what you want, for example `cut my CapCut project MY TEST`.
 
 Prefer to type it yourself? In Claude Code: `/plugin marketplace add PKey75/claude-capcut-skills`, then

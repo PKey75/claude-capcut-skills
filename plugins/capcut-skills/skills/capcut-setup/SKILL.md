@@ -22,24 +22,26 @@ never delete it and never download it again.
 
 3. From inside SKILLS/reel-cut/tool build the five small helpers from their Swift source into `~/.capcut-skills/bin`:
    `mkdir -p ~/.capcut-skills/bin && for f in click curtain ocr ocrfind ocrboxes; do swiftc -O $f.swift -o ~/.capcut-skills/bin/$f; done`
-4. Make the Python environment in `~/.capcut-skills/venv`. Ask first: it downloads about 0.6 GB now, and the speech model (Whisper large-v3 turbo, about 1.5 GB) downloads once, the first time a clip is cut. pip prints "mlx-whisper requires torch, which is not installed": that is expected and fine, transcription does not use torch (it is left out on purpose, it would add 0.7 GB):
+4. Make the Python environment in `~/.capcut-skills/venv`. Ask first, with the total: about 2 GB, once (0.6 GB now, and the speech model (Whisper large-v3 turbo, about 1.5 GB) downloads once, the first time a clip is cut). pip prints "mlx-whisper requires torch, which is not installed": that is expected and fine, transcription does not use torch (it is left out on purpose, it would add 0.7 GB):
    `python3 -m venv ~/.capcut-skills/venv && ~/.capcut-skills/venv/bin/pip install --upgrade pip && ~/.capcut-skills/venv/bin/pip install mlx-whisper --no-deps && ~/.capcut-skills/venv/bin/pip install mlx numba numpy scipy tiktoken huggingface_hub more-itertools tqdm`
    If that fails with the default python3, use Apple's own /usr/bin/python3 for the first part instead.
    auto-caption uses this same environment. Do not make a second one. If `~/.capcut-skills/venv` already works
    (`~/.capcut-skills/venv/bin/python -c "import mlx_whisper, numpy"`), skip this step.
 5. Look at config.json in SKILLS/reel-cut/tool (the defaults). If the folder in "capcut_projects" does not exist on this
-   Mac, find where CapCut keeps its projects (look at folder names only, do not open any project), tell the user what
+   Mac, find where CapCut keeps its projects. If CapCut was never opened on this Mac (no projects anywhere), ask the
+   user to open CapCut once and make one project, then go on. Otherwise find it (look at folder names only, do not open any project), tell the user what
    you would change and wait for the yes, then write it to `~/.capcut-skills/config.json` as
    `{"capcut_projects": "<folder>"}`. Never edit the defaults file. Leave "timecode_region" as it is for now.
 6. Run the safe self-check from inside SKILLS/reel-cut/tool: `~/.capcut-skills/venv/bin/python selfcheck.py`. It does not touch CapCut. Tell the result in
    plain words. Fix what it marks MISSING, asking first.
 7. Run the safe self-check of the captions: `python3 SKILLS/auto-caption/scripts/ppc.py selfcheck`. It opens no
    project and does not touch CapCut. Tell the result in plain words and how many saved presets it found. If it says
-   the Fade In and Fade Out animations are missing, tell the fix it prints; the user does that later in CapCut.
+   the Fade In and Fade Out animations are missing, say it is optional: captions still work, with hard cuts; one
+   click in CapCut (the fix it prints) gives the soft crossfade.
 8. Check that the project finder runs: `python3 SKILLS/capcut-find/scripts/capcut_find.py --where`. It only prints the
    folder where CapCut keeps projects.
 9. **Mac permissions.** Name the app Claude Code runs in (`echo $TERM_PROGRAM`: Apple_Terminal = Terminal,
-   iTerm.app = iTerm, vscode = Visual Studio Code or Cursor; the Claude app = Claude). Open the two pages for the user,
+   iTerm.app = iTerm, vscode = Visual Studio Code or Cursor; the Claude app = Claude; empty = ask the user which app they run Claude Code in). Open the two pages for the user,
    one at a time, and ask them to switch that app on in each (you never switch it yourself):
    `open "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility"` (Accessibility), then
    `open "x-apple.systempreferences:com.apple.preference.security?Privacy_ScreenCapture"` (Screen Recording).
