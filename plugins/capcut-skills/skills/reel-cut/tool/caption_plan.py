@@ -18,7 +18,7 @@ audio = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", a.media, "-
                                      capture_output=True).stdout, np.int16).astype(np.float32) / 32768
 words, pos = [], 0.0
 for i, (s, e) in enumerate(keeps):
-    r = mlx_whisper.transcribe(audio[int(s * 16000):int(e * 16000)], path_or_hf_repo="mlx-community/whisper-large-v3-mlx",
+    r = mlx_whisper.transcribe(audio[int(s * 16000):int(e * 16000)], path_or_hf_repo="mlx-community/whisper-large-v3-turbo",
                                language="en", word_timestamps=True, condition_on_previous_text=False)
     for sg in r["segments"]:
         for w in sg.get("words", []):

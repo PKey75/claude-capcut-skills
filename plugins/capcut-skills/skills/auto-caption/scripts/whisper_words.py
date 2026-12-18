@@ -3,12 +3,12 @@
 usage: whisper_words.py <job.json> <out.json>   (job = {"job": [{path, a, b, t0}], "fixes": ["wrong=right", ...]})
 
 Run by ppc.py with the Python environment of the reel-cut skill. It uses the same speech model reel-cut downloads
-(mlx-community/whisper-large-v3-mlx), so nothing is downloaded a second time. English speech."""
+(mlx-community/whisper-large-v3-turbo), so nothing is downloaded a second time. English speech."""
 import json, re, subprocess, sys
 import numpy as np
 import mlx_whisper
 
-MODEL = "mlx-community/whisper-large-v3-mlx"
+MODEL = "mlx-community/whisper-large-v3-turbo"
 
 job = json.load(open(sys.argv[1]))
 fixes = [f.split("=", 1) for f in job.get("fixes", [])]

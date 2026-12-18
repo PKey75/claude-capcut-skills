@@ -44,7 +44,7 @@ except Exception as e:
     line(False, "config.json readable", str(e))
 if CFG:
     py = CFG.WHISPER_PYTHON
-    line(os.path.exists(py), "whisper_python exists (" + py + ")", "create it: python3 -m venv ~/.capcut-skills/venv && ~/.capcut-skills/venv/bin/pip install --upgrade pip && ~/.capcut-skills/venv/bin/pip install mlx-whisper numpy")
+    line(os.path.exists(py), "whisper_python exists (" + py + ")", "create it: python3 -m venv ~/.capcut-skills/venv && ~/.capcut-skills/venv/bin/pip install --upgrade pip && ~/.capcut-skills/venv/bin/pip install mlx-whisper --no-deps && ~/.capcut-skills/venv/bin/pip install mlx numba numpy scipy tiktoken huggingface_hub more-itertools tqdm")
     if os.path.exists(py):
         r = subprocess.run([py, "-c", "import mlx_whisper, numpy"], capture_output=True, text=True)
         line(r.returncode == 0, "mlx-whisper and numpy import in whisper_python", "~/.capcut-skills/venv/bin/pip install mlx-whisper numpy")

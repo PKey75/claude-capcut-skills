@@ -22,7 +22,7 @@ for r in runs:
 out=[]
 for s,e in ph:
     seg=a[int(max(0,s-0.05)*sr):int((e+0.05)*sr)]
-    t=mlx_whisper.transcribe(seg,path_or_hf_repo="mlx-community/whisper-large-v3-mlx",language="en",condition_on_previous_text=False)["text"].strip() if e-s>0.25 else ""
+    t=mlx_whisper.transcribe(seg,path_or_hf_repo="mlx-community/whisper-large-v3-turbo",language="en",condition_on_previous_text=False)["text"].strip() if e-s>0.25 else ""
     out.append({"s":round(s,2),"e":round(e,2),"text":t})
 json.dump({"floor":float(floor),"peak":float(peak),"thr":float(thr),"speech_runs":runs,"phrases":out},open(sys.argv[2],"w"))
 for k,p in enumerate(out,1): print(f"{k:3d} {p['s']:7.2f}-{p['e']:7.2f} | {p['text']}")

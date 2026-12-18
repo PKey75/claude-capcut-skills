@@ -22,8 +22,8 @@ never delete it and never download it again.
 
 3. From inside SKILLS/reel-cut/tool build the five small helpers from their Swift source into `~/.capcut-skills/bin`:
    `mkdir -p ~/.capcut-skills/bin && for f in click curtain ocr ocrfind ocrboxes; do swiftc -O $f.swift -o ~/.capcut-skills/bin/$f; done`
-4. Make the Python environment in `~/.capcut-skills/venv`. Ask first: it downloads about 1.3 GB now, and the speech model itself (about 3 GB) downloads once, the first time a clip is cut:
-   `python3 -m venv ~/.capcut-skills/venv && ~/.capcut-skills/venv/bin/pip install --upgrade pip && ~/.capcut-skills/venv/bin/pip install mlx-whisper numpy`
+4. Make the Python environment in `~/.capcut-skills/venv`. Ask first: it downloads about 0.6 GB now, and the speech model (Whisper large-v3 turbo, about 1.5 GB) downloads once, the first time a clip is cut. pip prints "mlx-whisper requires torch, which is not installed": that is expected and fine, transcription does not use torch (it is left out on purpose, it would add 0.7 GB):
+   `python3 -m venv ~/.capcut-skills/venv && ~/.capcut-skills/venv/bin/pip install --upgrade pip && ~/.capcut-skills/venv/bin/pip install mlx-whisper --no-deps && ~/.capcut-skills/venv/bin/pip install mlx numba numpy scipy tiktoken huggingface_hub more-itertools tqdm`
    If that fails with the default python3, use Apple's own /usr/bin/python3 for the first part instead.
    auto-caption uses this same environment. Do not make a second one. If `~/.capcut-skills/venv` already works
    (`~/.capcut-skills/venv/bin/python -c "import mlx_whisper, numpy"`), skip this step.
