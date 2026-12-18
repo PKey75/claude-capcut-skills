@@ -56,7 +56,7 @@ touches CapCut. Fix what it marks MISSING, asking the user first.
 4. **Word timings:** `ppc.py words <project> [wrong=right ...]`. Fix names the speech model mishears (for example
    `cloth=Claude`). Read the printed transcript; run it again with more fixes if a name is still wrong.
    About 10 seconds per 30 seconds of video. The very first run on a Mac downloads the speech model if reel-cut has
-   not done it yet (about 3 GB, once).
+   not done it yet (about 1.5 GB, once).
 5. **Draft plan:** `ppc.py plan <project> [--max 16]` writes `caps.json` (it prints the path, in `~/.capcut-skills/auto-caption/cache/`).
 6. **Make it engaging (your judgment, the important step).** Edit `caps.json` by hand:
    - Break where the sentence breaks, never after a little word ("a", "the", "to", "of", "your") and never in the middle

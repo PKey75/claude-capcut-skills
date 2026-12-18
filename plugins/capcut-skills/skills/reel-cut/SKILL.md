@@ -58,7 +58,7 @@ Report in one line: "All set: I can control CapCut and see the screen" or exactl
 ## Steps (first visible result fast, short replies, no narrated plans)
 1. **Analyze.** Start it the moment you have the project; say one line while it runs ("listening to the clip").
    `~/.capcut-skills/venv/bin/python reel_cut.py analyze "<project folder>"` prints numbered phrases with times and words.
-   The first run on a Mac downloads the speech model (about 3 GB, once). After that about 10 s per 30 s of clip;
+   The first run on a Mac downloads the speech model (about 1.5 GB, once). After that about 10 s per 30 s of clip;
    cached per clip, so a second run is instant.
 2. **Take plan** (your judgment, keep it SHORT): the last complete take of every line; drop false starts, repeats,
    "so / you know", lines that do not move the reel (as proposals). Keep the hook whole and the call to action.
