@@ -41,7 +41,7 @@ never delete it and never download it again.
 9. Finish with a short list: what is installed and where, what is still missing, and the three macOS permissions the
    user has to switch on for the app Claude Code runs in (Accessibility, Automation, Screen Recording), with the place
    in System Settings > Privacy & Security. Then tell the user to restart Claude Code and try, on a test project:
-   `/capcut-find NAME OF YOUR TEST PROJECT`, `/reel-cut NAME OF YOUR TEST PROJECT`, `Auto-caption using "NAME OF YOUR PRESET"`.
+   `cut my CapCut project NAME OF YOUR TEST PROJECT` (or `/capcut-skills:reel-cut NAME OF YOUR TEST PROJECT`), then `Auto-caption using "NAME OF YOUR PRESET"` (or `/capcut-skills:auto-caption`). Finding a project: `find my CapCut project NAME` (or `/capcut-skills:capcut-find`).
    Remind them that their caption style must be saved as a preset in CapCut first, and that the name to type is the one
    shown under "My presets".
 

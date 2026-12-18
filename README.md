@@ -26,11 +26,13 @@ Claude Code skills that find your CapCut project, cut your raw talking-head clip
 
 ## The commands
 
+Say it in plain words, or type the slash command. Plugin commands start with the plugin name, `/capcut-skills:`.
+
 Try them on a copy first: in CapCut, duplicate a project (or make a new one with one raw talking-head clip) and give it a name you will type below.
 
-- `/capcut-find NAME OF YOUR TEST PROJECT` finds your CapCut project by name.
-- `/reel-cut NAME OF YOUR TEST PROJECT` cuts your raw clip (last clean take of every line, pauses and restarts out) and adds J-cuts. Your open timeline updates on screen. This is the "reload tool".
-- `Auto-caption using "NAME OF YOUR PRESET"` builds real text layers, one per caption, from your own saved preset (the name shown under "My presets" in CapCut). This is not CapCut's auto captions button.
+- `find my CapCut project NAME OF YOUR TEST PROJECT` (or `/capcut-skills:capcut-find NAME OF YOUR TEST PROJECT`) finds your CapCut project by name.
+- `cut my CapCut project NAME OF YOUR TEST PROJECT` (or `/capcut-skills:reel-cut NAME OF YOUR TEST PROJECT`) cuts your raw clip (last clean take of every line, pauses and restarts out) and adds J-cuts. Your open timeline updates on screen. This is the "reload tool".
+- `Auto-caption using "NAME OF YOUR PRESET"` (or `/capcut-skills:auto-caption NAME OF YOUR PRESET`) builds real text layers, one per caption, from your own saved preset (the name shown under "My presets" in CapCut). This is not CapCut's auto captions button.
 
 Work on a copy of your project. Not affiliated with CapCut, and a CapCut update can break it. Made by Patrik Key (@itspatrikkey).
 
